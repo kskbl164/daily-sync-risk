@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Sync Risk//Sample Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-daily-sync
+SUMMARY:每日同步会
+DTSTART;TZID=Asia/Shanghai:20261221T090000
+DTEND;TZID=Asia/Shanghai:20261221T093000
+ORGANIZER;CN=Alice:mailto:alice@example.com
+ATTENDEE;CN=Alice:mailto:alice@example.com
+ATTENDEE;CN=Bob:mailto:bob@example.com
+CATEGORIES:team:platform
+DESCRIPTION:平台组每日站会\, 同步进度和阻塞项。
+END:VEVENT
+BEGIN:VEVENT
+UID:evt-design-review
+SUMMARY:设计评审
+DTSTART;TZID=Asia/Shanghai:20261221T091500
+DTEND;TZID=Asia/Shanghai:20261221T100000
+ATTENDEE;CN=Bob:mailto:bob@example.com
+ATTENDEE;CN=Carol:mailto:carol@example.com
+DESCRIPTION:评审新版控制台设计。
+END:VEVENT
+BEGIN:VEVENT
+UID:evt-platform-sync
+SUMMARY:平台周会
+DTSTART;TZID=Asia/Shanghai:20261221T092000
+DTEND;TZID=Asia/Shanghai:20261221T095000
+ATTENDEE;CN=Dave:mailto:dave@example.com
+X-TEAM:platform
+END:VEVENT
+BEGIN:VEVENT
+UID:evt-floating
+SUMMARY:客户回访（未写时区）
+DTSTART:20261222T140000
+DTEND:20261222T150000
+ATTENDEE;CN=Alice:mailto:alice@example.com
+DESCRIPTION:这个事件没有写 TZID，需要用
+ 户确认时区。
+END:VEVENT
+BEGIN:VEVENT
+UID:evt-all-day
+SUMMARY:团队建设日
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+X-TEAM:platform
+END:VEVENT
+BEGIN:VEVENT
+UID:evt-utc
+SUMMARY:海外同事同步（UTC）
+DTSTART:20261223T080000Z
+DTEND:20261223T090000Z
+ATTENDEE;CN=Erin:mailto:erin@example.com
+DESCRIPTION:UTC 时间的事件，报告会按显示时区换算。
+END:VEVENT
+END:VCALENDAR

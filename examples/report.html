@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Sync Risk 报告 - 2026-12-19</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+       margin: 0; padding: 24px; line-height: 1.6; background: #f6f7f9; color: #1c1e21; }
+main { max-width: 960px; margin: 0 auto; background: #fff; padding: 28px 32px;
+       border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1 { margin-top: 0; font-size: 1.6rem; }
+h2 { margin-top: 2rem; font-size: 1.2rem; border-bottom: 1px solid #e3e5e8; padding-bottom: 6px; }
+h3 { font-size: 1rem; margin: 0 0 10px; }
+.disclaimer { background: #fff8e6; border-left: 4px solid #e0a800; padding: 10px 14px; }
+.meta, .source { color: #555; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .78rem;
+         color: #fff; vertical-align: middle; }
+.badge.high { background: #c0392b; }
+.badge.medium { background: #b9770e; }
+.badge.low { background: #5b7c99; }
+.rule { color: #666; font-weight: normal; font-size: .85rem; }
+.risk { border: 1px solid #e3e5e8; border-left: 4px solid #b9770e; border-radius: 6px;
+        padding: 14px 18px; margin-bottom: 14px; }
+dl { display: grid; grid-template-columns: 5.5em 1fr; gap: 4px 10px; margin: 0; }
+dt { color: #666; }
+dd { margin: 0; overflow-wrap: anywhere; }
+pre { background: #f3f4f6; padding: 10px; border-radius: 6px; overflow-x: auto; font-size: .82rem; }
+ul { padding-left: 1.2rem; }
+code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; }
+footer { margin-top: 2rem; color: #666; font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Daily Sync Risk 报告 - 2026-12-19</h1>
+<p class="disclaimer">Daily Sync Risk 是本地运行的辅助工具：报告中的风险项表示“基于当前数据值得确认的情况”，不是对结果、进度或任何个人表现的确定性预测。请结合实际情况与相关人确认后再做决定。</p>
+<h2>基本信息</h2>
+<ul class="meta">
+<li>生成时间：2026-12-19T21:41:56+08:00</li>
+<li>分析日期：2026-12-19</li>
+<li>显示时区：Asia/Shanghai</li>
+<li>隐私模式：standard</li>
+</ul>
+<h2>数据来源</h2>
+<ul class="source">
+<li><code>calendar</code>：examples/sample.ics（6 条）</li>
+<li><code>tasks_json</code>：examples/sample_tasks.json（7 条）</li>
+</ul>
+<h2>数据摘要</h2>
+<ul>
+<li>事件：共 6 个，其中 4 个具备可比较的时间与时区</li>
+<li>任务：共 7 个；进入分析 7 个（未完成 6，已完成 1，状态未知 0），按标签排除 0 个</li>
+<li>解析/数据问题：3 条</li>
+</ul>
+<h2>风险统计</h2>
+<ul>
+<li>风险总数：16</li>
+<li>按级别：high 6 / medium 6 / low 4</li>
+<li>规则命中：calendar_overlap 2、task_overdue 1、task_due_soon 2、task_blocked 2、task_missing_assignee 2、task_missing_due_date 2、task_unfinished_dependency 1、needs_confirmation 4</li>
+</ul>
+<h2>风险详情</h2>
+<article class="risk">
+<h3><span class="badge high">high</span> 1. 日程重叠 <span class="rule">calendar_overlap</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>calendar_overlap:18d0c64ae0</code></dd>
+<dt>涉及条目</dt><dd><code>evt-daily-sync</code>、<code>evt-design-review</code></dd>
+<dt>原因</dt><dd>事件「每日同步会」与「设计评审」在时间上重叠 15 分钟（共同参与者：Bob &lt;bob@example.com&gt;），可能造成同一参与者或团队需要同时处理两件事。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;display_timezone&quot;: &quot;Asia/Shanghai&quot;,
+  &quot;overlap_start_display&quot;: &quot;2026-12-21T09:15+08:00&quot;,
+  &quot;overlap_end_display&quot;: &quot;2026-12-21T09:30+08:00&quot;,
+  &quot;overlap_minutes&quot;: 15,
+  &quot;event_a&quot;: {
+    &quot;event_id&quot;: &quot;evt-daily-sync&quot;,
+    &quot;title&quot;: &quot;每日同步会&quot;,
+    &quot;start&quot;: {
+      &quot;raw&quot;: &quot;20261221T090000&quot;,
+      &quot;kind&quot;: &quot;zoned&quot;,
+      &quot;tzid&quot;: &quot;Asia/Shanghai&quot;,
+      &quot;display&quot;: &quot;2026-12-21T09:00+08:00&quot;
+    },
+    &quot;end&quot;: {
+      &quot;raw&quot;: &quot;20261221T093000&quot;,
+      &quot;kind&quot;: &quot;zoned&quot;,
+      &quot;tzid&quot;: &quot;Asia/Shanghai&quot;,
+      &quot;display&quot;: &quot;2026-12-21T09:30+08:00&quot;
+    },
+    &quot;participants&quot;: [
+      &quot;alice@example.com&quot;,
+      &quot;bob@example.com&quot;
+    ],
+    &quot;organizer&quot;: &quot;alice@example.com&quot;,
+    &quot;team_units&quot;: [
+      &quot;platform&quot;
+    ],
+    &quot;source&quot;: &quot;examples/sample.ics&quot;
+  },
+  &quot;event_b&quot;: {
+    &quot;event_id&quot;: &quot;evt-design-review&quot;,
+    &quot;title&quot;: &quot;设计评审&quot;,
+    &quot;start&quot;: {
+      &quot;raw&quot;: &quot;20261221T091500&quot;,
+      &quot;kind&quot;: &quot;zoned&quot;,
+      &quot;tzid&quot;: &quot;Asia/Shanghai&quot;,
+      &quot;display&quot;: &quot;2026-12-21T09:15+08:00&quot;
+    },
+    &quot;end&quot;: {
+      &quot;raw&quot;: &quot;20261221T100000&quot;,
+      &quot;kind&quot;: &quot;zoned&quot;,
+      &quot;tzid&quot;: &quot;Asia/Shanghai&quot;,
+      &quot;display&quot;: &quot;2026-12-21T10:00+08:00&quot;
+    },
+    &quot;participants&quot;: [
+      &quot;bob@example.com&quot;,
+      &quot;carol@example.com&quot;
+    ],
+    &quot;organizer&quot;: null,
+    &quot;team_units&quot;: [],
+    &quot;source&quot;: &quot;examples/sample.ics&quot;
+  },
+  &quot;shared_participants&quot;: [
+    &quot;bob@example.com&quot;
+  ],
+  &quot;shared_team_units&quot;: [],
+  &quot;overlap_policy&quot;: &quot;both&quot;,
+  &quot;time_note&quot;: &quot;display 字段已换算到显示时区；raw/kind/tzid 保留原始时间写法与时区含义。&quot;
+}</pre></dd>
+<dt>建议</dt><dd>确认是否需要调整其中一个日程，或明确各自的实际出席人；如果时间可以错开，请更新日历。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge high">high</span> 2. 日程重叠 <span class="rule">calendar_overlap</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>calendar_overlap:da0e58b87b</code></dd>
+<dt>涉及条目</dt><dd><code>evt-daily-sync</code>、<code>evt-platform-sync</code></dd>
+<dt>原因</dt><dd>事件「每日同步会」与「平台周会」在时间上重叠 10 分钟（共同团队单元：platform），可能造成同一参与者或团队需要同时处理两件事。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;display_timezone&quot;: &quot;Asia/Shanghai&quot;,
+  &quot;overlap_start_display&quot;: &quot;2026-12-21T09:20+08:00&quot;,
+  &quot;overlap_end_display&quot;: &quot;2026-12-21T09:30+08:00&quot;,
+  &quot;overlap_minutes&quot;: 10,
+  &quot;event_a&quot;: {
+    &quot;event_id&quot;: &quot;evt-daily-sync&quot;,
+    &quot;title&quot;: &quot;每日同步会&quot;,
+    &quot;start&quot;: {
+      &quot;raw&quot;: &quot;20261221T090000&quot;,
+      &quot;kind&quot;: &quot;zoned&quot;,
+      &quot;tzid&quot;: &quot;Asia/Shanghai&quot;,
+      &quot;display&quot;: &quot;2026-12-21T09:00+08:00&quot;
+    },
+    &quot;end&quot;: {
+      &quot;raw&quot;: &quot;20261221T093000&quot;,
+      &quot;kind&quot;: &quot;zoned&quot;,
+      &quot;tzid&quot;: &quot;Asia/Shanghai&quot;,
+      &quot;display&quot;: &quot;2026-12-21T09:30+08:00&quot;
+    },
+    &quot;participants&quot;: [
+      &quot;alice@example.com&quot;,
+      &quot;bob@example.com&quot;
+    ],
+    &quot;organizer&quot;: &quot;alice@example.com&quot;,
+    &quot;team_units&quot;: [
+      &quot;platform&quot;
+    ],
+    &quot;source&quot;: &quot;examples/sample.ics&quot;
+  },
+  &quot;event_b&quot;: {
+    &quot;event_id&quot;: &quot;evt-platform-sync&quot;,
+    &quot;title&quot;: &quot;平台周会&quot;,
+    &quot;start&quot;: {
+      &quot;raw&quot;: &quot;20261221T092000&quot;,
+      &quot;kind&quot;: &quot;zoned&quot;,
+      &quot;tzid&quot;: &quot;Asia/Shanghai&quot;,
+      &quot;display&quot;: &quot;2026-12-21T09:20+08:00&quot;
+    },
+    &quot;end&quot;: {
+      &quot;raw&quot;: &quot;20261221T095000&quot;,
+      &quot;kind&quot;: &quot;zoned&quot;,
+      &quot;tzid&quot;: &quot;Asia/Shanghai&quot;,
+      &quot;display&quot;: &quot;2026-12-21T09:50+08:00&quot;
+    },
+    &quot;participants&quot;: [
+      &quot;dave@example.com&quot;
+    ],
+    &quot;organizer&quot;: null,
+    &quot;team_units&quot;: [
+      &quot;platform&quot;
+    ],
+    &quot;source&quot;: &quot;examples/sample.ics&quot;
+  },
+  &quot;shared_participants&quot;: [],
+  &quot;shared_team_units&quot;: [
+    &quot;platform&quot;
+  ],
+  &quot;overlap_policy&quot;: &quot;both&quot;,
+  &quot;time_note&quot;: &quot;display 字段已换算到显示时区；raw/kind/tzid 保留原始时间写法与时区含义。&quot;
+}</pre></dd>
+<dt>建议</dt><dd>确认是否需要调整其中一个日程，或明确各自的实际出席人；如果时间可以错开，请更新日历。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge high">high</span> 3. 任务逾期 <span class="rule">task_overdue</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>task_overdue:db91ff2029</code></dd>
+<dt>涉及条目</dt><dd><code>T-101</code></dd>
+<dt>原因</dt><dd>任务「上线检查清单」尚未完成（状态：in_progress），截止日期 2026-12-18 早于分析日期 2026-12-19，已逾期 1 天。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;task_id&quot;: &quot;T-101&quot;,
+  &quot;title&quot;: &quot;上线检查清单&quot;,
+  &quot;status&quot;: &quot;in_progress&quot;,
+  &quot;assignee&quot;: &quot;alice@example.com&quot;,
+  &quot;due_date&quot;: &quot;2026-12-18&quot;,
+  &quot;due_date_raw&quot;: &quot;2026-12-18&quot;,
+  &quot;blocked&quot;: true,
+  &quot;labels&quot;: [
+    &quot;release&quot;
+  ],
+  &quot;dependencies&quot;: [
+    &quot;T-102&quot;
+  ],
+  &quot;updated_at&quot;: &quot;2026-12-18T16:20:00+08:00&quot;,
+  &quot;source_url&quot;: &quot;https://example.com/tasks/T-101&quot;,
+  &quot;source&quot;: &quot;examples/sample_tasks.json&quot;,
+  &quot;analysis_date&quot;: &quot;2026-12-19&quot;,
+  &quot;overdue_days&quot;: 1
+}</pre></dd>
+<dt>建议</dt><dd>确认任务当前进度与新的可行截止日期，并与相关人同步；若任务已不再需要，请更新状态。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge high">high</span> 4. 阻塞项 <span class="rule">task_blocked</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>task_blocked:699289e678</code></dd>
+<dt>涉及条目</dt><dd><code>T-101</code></dd>
+<dt>原因</dt><dd>任务「上线检查清单」被标记为阻塞（blocked 标记为 true），在阻塞解除前可能无法继续推进。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;task_id&quot;: &quot;T-101&quot;,
+  &quot;title&quot;: &quot;上线检查清单&quot;,
+  &quot;status&quot;: &quot;in_progress&quot;,
+  &quot;assignee&quot;: &quot;alice@example.com&quot;,
+  &quot;due_date&quot;: &quot;2026-12-18&quot;,
+  &quot;due_date_raw&quot;: &quot;2026-12-18&quot;,
+  &quot;blocked&quot;: true,
+  &quot;labels&quot;: [
+    &quot;release&quot;
+  ],
+  &quot;dependencies&quot;: [
+    &quot;T-102&quot;
+  ],
+  &quot;updated_at&quot;: &quot;2026-12-18T16:20:00+08:00&quot;,
+  &quot;source_url&quot;: &quot;https://example.com/tasks/T-101&quot;,
+  &quot;source&quot;: &quot;examples/sample_tasks.json&quot;,
+  &quot;blocked_labels&quot;: [],
+  &quot;configured_blocked_labels&quot;: [
+    &quot;blocked&quot;,
+    &quot;阻塞&quot;
+  ]
+}</pre></dd>
+<dt>建议</dt><dd>确认阻塞原因、解除条件和跟进人，必要时更新任务状态与说明，让相关人及时了解。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge high">high</span> 5. 阻塞项 <span class="rule">task_blocked</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>task_blocked:9785958bba</code></dd>
+<dt>涉及条目</dt><dd><code>T-104</code></dd>
+<dt>原因</dt><dd>任务「等待安全评审」被标记为阻塞（命中阻塞标签：blocked），在阻塞解除前可能无法继续推进。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;task_id&quot;: &quot;T-104&quot;,
+  &quot;title&quot;: &quot;等待安全评审&quot;,
+  &quot;status&quot;: &quot;blocked&quot;,
+  &quot;assignee&quot;: &quot;carol@example.com&quot;,
+  &quot;due_date&quot;: null,
+  &quot;due_date_raw&quot;: null,
+  &quot;blocked&quot;: false,
+  &quot;labels&quot;: [
+    &quot;blocked&quot;,
+    &quot;security&quot;
+  ],
+  &quot;dependencies&quot;: [],
+  &quot;updated_at&quot;: &quot;2026-12-18T11:00:00+08:00&quot;,
+  &quot;source_url&quot;: &quot;https://example.com/tasks/T-104&quot;,
+  &quot;source&quot;: &quot;examples/sample_tasks.json&quot;,
+  &quot;blocked_labels&quot;: [
+    &quot;blocked&quot;
+  ],
+  &quot;configured_blocked_labels&quot;: [
+    &quot;blocked&quot;,
+    &quot;阻塞&quot;
+  ]
+}</pre></dd>
+<dt>建议</dt><dd>确认阻塞原因、解除条件和跟进人，必要时更新任务状态与说明，让相关人及时了解。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge high">high</span> 6. 未完成依赖 <span class="rule">task_unfinished_dependency</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>task_unfinished_dependency:69fd8cd0cb</code></dd>
+<dt>涉及条目</dt><dd><code>T-101</code>、<code>T-102</code></dd>
+<dt>原因</dt><dd>任务「上线检查清单」尚未完成，且它依赖的任务「数据库迁移脚本」（T-102）仍未完成（状态：open）。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;task&quot;: {
+    &quot;task_id&quot;: &quot;T-101&quot;,
+    &quot;title&quot;: &quot;上线检查清单&quot;,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;assignee&quot;: &quot;alice@example.com&quot;,
+    &quot;due_date&quot;: &quot;2026-12-18&quot;,
+    &quot;due_date_raw&quot;: &quot;2026-12-18&quot;,
+    &quot;blocked&quot;: true,
+    &quot;labels&quot;: [
+      &quot;release&quot;
+    ],
+    &quot;dependencies&quot;: [
+      &quot;T-102&quot;
+    ],
+    &quot;updated_at&quot;: &quot;2026-12-18T16:20:00+08:00&quot;,
+    &quot;source_url&quot;: &quot;https://example.com/tasks/T-101&quot;,
+    &quot;source&quot;: &quot;examples/sample_tasks.json&quot;
+  },
+  &quot;dependency&quot;: {
+    &quot;task_id&quot;: &quot;T-102&quot;,
+    &quot;title&quot;: &quot;数据库迁移脚本&quot;,
+    &quot;status&quot;: &quot;open&quot;,
+    &quot;assignee&quot;: &quot;bob@example.com&quot;,
+    &quot;due_date&quot;: &quot;2026-12-20&quot;,
+    &quot;due_date_raw&quot;: &quot;2026-12-20&quot;,
+    &quot;blocked&quot;: false,
+    &quot;labels&quot;: [
+      &quot;db&quot;
+    ],
+    &quot;dependencies&quot;: [],
+    &quot;updated_at&quot;: &quot;2026-12-19T09:10:00+08:00&quot;,
+    &quot;source_url&quot;: &quot;https://example.com/tasks/T-102&quot;,
+    &quot;source&quot;: &quot;examples/sample_tasks.json&quot;
+  },
+  &quot;analysis_date&quot;: &quot;2026-12-19&quot;
+}</pre></dd>
+<dt>建议</dt><dd>与依赖任务的负责人确认完成时间，评估是否需要调整顺序、拆分任务或提前沟通。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge medium">medium</span> 7. 截止日期临近 <span class="rule">task_due_soon</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>task_due_soon:5091477238</code></dd>
+<dt>涉及条目</dt><dd><code>T-102</code></dd>
+<dt>原因</dt><dd>任务「数据库迁移脚本」尚未完成（状态：open），将在 1 天后到期（截止日期 2026-12-20，警告窗口 3 天）。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;task_id&quot;: &quot;T-102&quot;,
+  &quot;title&quot;: &quot;数据库迁移脚本&quot;,
+  &quot;status&quot;: &quot;open&quot;,
+  &quot;assignee&quot;: &quot;bob@example.com&quot;,
+  &quot;due_date&quot;: &quot;2026-12-20&quot;,
+  &quot;due_date_raw&quot;: &quot;2026-12-20&quot;,
+  &quot;blocked&quot;: false,
+  &quot;labels&quot;: [
+    &quot;db&quot;
+  ],
+  &quot;dependencies&quot;: [],
+  &quot;updated_at&quot;: &quot;2026-12-19T09:10:00+08:00&quot;,
+  &quot;source_url&quot;: &quot;https://example.com/tasks/T-102&quot;,
+  &quot;source&quot;: &quot;examples/sample_tasks.json&quot;,
+  &quot;analysis_date&quot;: &quot;2026-12-19&quot;,
+  &quot;days_until_due&quot;: 1,
+  &quot;warning_days&quot;: 3
+}</pre></dd>
+<dt>建议</dt><dd>确认剩余工作量和截止日期是否仍然可行；如有阻塞或风险，请尽早说明并调整计划。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge medium">medium</span> 8. 截止日期临近 <span class="rule">task_due_soon</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>task_due_soon:919017b7b4</code></dd>
+<dt>涉及条目</dt><dd><code>T-103</code></dd>
+<dt>原因</dt><dd>任务「补充监控面板」尚未完成（状态：todo），将在 2 天后到期（截止日期 2026-12-21，警告窗口 3 天）。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;task_id&quot;: &quot;T-103&quot;,
+  &quot;title&quot;: &quot;补充监控面板&quot;,
+  &quot;status&quot;: &quot;todo&quot;,
+  &quot;assignee&quot;: null,
+  &quot;due_date&quot;: &quot;2026-12-21&quot;,
+  &quot;due_date_raw&quot;: &quot;2026-12-21&quot;,
+  &quot;blocked&quot;: false,
+  &quot;labels&quot;: [
+    &quot;observability&quot;
+  ],
+  &quot;dependencies&quot;: [
+    &quot;T-999&quot;
+  ],
+  &quot;updated_at&quot;: &quot;2026-12-19T10:00:00+08:00&quot;,
+  &quot;source_url&quot;: null,
+  &quot;source&quot;: &quot;examples/sample_tasks.json&quot;,
+  &quot;analysis_date&quot;: &quot;2026-12-19&quot;,
+  &quot;days_until_due&quot;: 2,
+  &quot;warning_days&quot;: 3
+}</pre></dd>
+<dt>建议</dt><dd>确认剩余工作量和截止日期是否仍然可行；如有阻塞或风险，请尽早说明并调整计划。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge medium">medium</span> 9. 缺少负责人 <span class="rule">task_missing_assignee</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>task_missing_assignee:09c49e8b4c</code></dd>
+<dt>涉及条目</dt><dd><code>T-103</code></dd>
+<dt>原因</dt><dd>任务「补充监控面板」尚未完成，但缺少负责人（assignee 为空或未提供）。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;task_id&quot;: &quot;T-103&quot;,
+  &quot;title&quot;: &quot;补充监控面板&quot;,
+  &quot;status&quot;: &quot;todo&quot;,
+  &quot;assignee&quot;: null,
+  &quot;due_date&quot;: &quot;2026-12-21&quot;,
+  &quot;due_date_raw&quot;: &quot;2026-12-21&quot;,
+  &quot;blocked&quot;: false,
+  &quot;labels&quot;: [
+    &quot;observability&quot;
+  ],
+  &quot;dependencies&quot;: [
+    &quot;T-999&quot;
+  ],
+  &quot;updated_at&quot;: &quot;2026-12-19T10:00:00+08:00&quot;,
+  &quot;source_url&quot;: null,
+  &quot;source&quot;: &quot;examples/sample_tasks.json&quot;,
+  &quot;analysis_date&quot;: &quot;2026-12-19&quot;
+}</pre></dd>
+<dt>建议</dt><dd>为该任务指定负责人；如果确实暂不需要负责人，请在任务说明中写清楚。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge medium">medium</span> 10. 缺少负责人 <span class="rule">task_missing_assignee</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>task_missing_assignee:42e1d1e797</code></dd>
+<dt>涉及条目</dt><dd><code>T-106</code></dd>
+<dt>原因</dt><dd>任务「接口联调」尚未完成，但缺少负责人（assignee 为空或未提供）。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;task_id&quot;: &quot;T-106&quot;,
+  &quot;title&quot;: &quot;接口联调&quot;,
+  &quot;status&quot;: &quot;open&quot;,
+  &quot;assignee&quot;: null,
+  &quot;due_date&quot;: null,
+  &quot;due_date_raw&quot;: null,
+  &quot;blocked&quot;: false,
+  &quot;labels&quot;: [
+    &quot;api&quot;
+  ],
+  &quot;dependencies&quot;: [],
+  &quot;updated_at&quot;: &quot;2026-12-17T14:30:00+08:00&quot;,
+  &quot;source_url&quot;: null,
+  &quot;source&quot;: &quot;examples/sample_tasks.json&quot;,
+  &quot;analysis_date&quot;: &quot;2026-12-19&quot;
+}</pre></dd>
+<dt>建议</dt><dd>为该任务指定负责人；如果确实暂不需要负责人，请在任务说明中写清楚。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge medium">medium</span> 11. 缺少截止日期 <span class="rule">task_missing_due_date</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>task_missing_due_date:4d70369d37</code></dd>
+<dt>涉及条目</dt><dd><code>T-106</code></dd>
+<dt>原因</dt><dd>任务「接口联调」尚未完成，但没有截止日期（due_date 为空或未提供）。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;task_id&quot;: &quot;T-106&quot;,
+  &quot;title&quot;: &quot;接口联调&quot;,
+  &quot;status&quot;: &quot;open&quot;,
+  &quot;assignee&quot;: null,
+  &quot;due_date&quot;: null,
+  &quot;due_date_raw&quot;: null,
+  &quot;blocked&quot;: false,
+  &quot;labels&quot;: [
+    &quot;api&quot;
+  ],
+  &quot;dependencies&quot;: [],
+  &quot;updated_at&quot;: &quot;2026-12-17T14:30:00+08:00&quot;,
+  &quot;source_url&quot;: null,
+  &quot;source&quot;: &quot;examples/sample_tasks.json&quot;,
+  &quot;analysis_date&quot;: &quot;2026-12-19&quot;
+}</pre></dd>
+<dt>建议</dt><dd>补充截止日期；如果确实没有截止日期，请说明原因或目标时间范围。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge medium">medium</span> 12. 缺少截止日期 <span class="rule">task_missing_due_date</span></h3>
+<dl>
+<dt>置信度</dt><dd>high</dd>
+<dt>风险 ID</dt><dd><code>task_missing_due_date:ee75f7390f</code></dd>
+<dt>涉及条目</dt><dd><code>T-104</code></dd>
+<dt>原因</dt><dd>任务「等待安全评审」尚未完成，但没有截止日期（due_date 为空或未提供）。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;task_id&quot;: &quot;T-104&quot;,
+  &quot;title&quot;: &quot;等待安全评审&quot;,
+  &quot;status&quot;: &quot;blocked&quot;,
+  &quot;assignee&quot;: &quot;carol@example.com&quot;,
+  &quot;due_date&quot;: null,
+  &quot;due_date_raw&quot;: null,
+  &quot;blocked&quot;: false,
+  &quot;labels&quot;: [
+    &quot;blocked&quot;,
+    &quot;security&quot;
+  ],
+  &quot;dependencies&quot;: [],
+  &quot;updated_at&quot;: &quot;2026-12-18T11:00:00+08:00&quot;,
+  &quot;source_url&quot;: &quot;https://example.com/tasks/T-104&quot;,
+  &quot;source&quot;: &quot;examples/sample_tasks.json&quot;,
+  &quot;analysis_date&quot;: &quot;2026-12-19&quot;
+}</pre></dd>
+<dt>建议</dt><dd>补充截止日期；如果确实没有截止日期，请说明原因或目标时间范围。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge low">low</span> 13. 数据不足需确认 <span class="rule">needs_confirmation</span></h3>
+<dl>
+<dt>置信度</dt><dd>low</dd>
+<dt>风险 ID</dt><dd><code>needs_confirmation:30eac19a40</code></dd>
+<dt>涉及条目</dt><dd><code>evt-floating</code></dd>
+<dt>原因</dt><dd>事件时间未指定时区（floating time），无法可靠换算，需确认。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;source&quot;: &quot;examples/sample.ics&quot;,
+  &quot;item&quot;: &quot;evt-floating&quot;,
+  &quot;field&quot;: &quot;DTSTART&quot;,
+  &quot;message&quot;: &quot;事件时间未指定时区（floating time），无法可靠换算，需确认。&quot;
+}</pre></dd>
+<dt>建议</dt><dd>补充或核对该字段后重新运行分析；在此之前，不要把相关结论当作最终判断。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge low">low</span> 14. 数据不足需确认 <span class="rule">needs_confirmation</span></h3>
+<dl>
+<dt>置信度</dt><dd>low</dd>
+<dt>风险 ID</dt><dd><code>needs_confirmation:57ff26abc4</code></dd>
+<dt>涉及条目</dt><dd><code>evt-all-day</code></dd>
+<dt>原因</dt><dd>全天事件（仅日期）没有具体时间，未参与日程冲突检查。需确认。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;source&quot;: &quot;examples/sample.ics&quot;,
+  &quot;item&quot;: &quot;evt-all-day&quot;,
+  &quot;field&quot;: &quot;DTSTART&quot;,
+  &quot;message&quot;: &quot;全天事件（仅日期）没有具体时间，未参与日程冲突检查。需确认。&quot;
+}</pre></dd>
+<dt>建议</dt><dd>补充或核对该字段后重新运行分析；在此之前，不要把相关结论当作最终判断。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge low">low</span> 15. 数据不足需确认 <span class="rule">needs_confirmation</span></h3>
+<dl>
+<dt>置信度</dt><dd>low</dd>
+<dt>风险 ID</dt><dd><code>needs_confirmation:6f100194cd</code></dd>
+<dt>涉及条目</dt><dd><code>T-103</code>、<code>T-999</code></dd>
+<dt>原因</dt><dd>任务「补充监控面板」依赖的任务「T-999」不在已导入的数据中，无法确认其是否完成。需确认。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;task&quot;: {
+    &quot;task_id&quot;: &quot;T-103&quot;,
+    &quot;title&quot;: &quot;补充监控面板&quot;,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;source&quot;: &quot;examples/sample_tasks.json&quot;,
+    &quot;due_date&quot;: &quot;2026-12-21&quot;,
+    &quot;due_date_raw&quot;: &quot;2026-12-21&quot;
+  },
+  &quot;missing_dependency&quot;: &quot;T-999&quot;,
+  &quot;field&quot;: &quot;dependencies&quot;
+}</pre></dd>
+<dt>建议</dt><dd>补充或核对该字段后重新运行分析；在此之前，不要把相关结论当作最终判断。</dd>
+</dl>
+</article>
+<article class="risk">
+<h3><span class="badge low">low</span> 16. 数据不足需确认 <span class="rule">needs_confirmation</span></h3>
+<dl>
+<dt>置信度</dt><dd>low</dd>
+<dt>风险 ID</dt><dd><code>needs_confirmation:f4c2354666</code></dd>
+<dt>涉及条目</dt><dd><code>T-107</code></dd>
+<dt>原因</dt><dd>无法解析截止日期「TBD」，未参与逾期/临近判断。需确认。</dd>
+<dt>证据</dt><dd><pre>{
+  &quot;source&quot;: &quot;examples/sample_tasks.json&quot;,
+  &quot;item&quot;: &quot;T-107&quot;,
+  &quot;field&quot;: &quot;due_date&quot;,
+  &quot;message&quot;: &quot;无法解析截止日期「TBD」，未参与逾期/临近判断。需确认。&quot;
+}</pre></dd>
+<dt>建议</dt><dd>补充或核对该字段后重新运行分析；在此之前，不要把相关结论当作最终判断。</dd>
+</dl>
+</article>
+<h2>未分析或无法解析的数据</h2>
+<ul>
+<li><code>evt-floating</code>（字段 <code>DTSTART</code>）：事件时间未指定时区（floating time），无法可靠换算，需确认。（来源：examples/sample.ics）</li>
+<li><code>evt-all-day</code>（字段 <code>DTSTART</code>）：全天事件（仅日期）没有具体时间，未参与日程冲突检查。需确认。（来源：examples/sample.ics）</li>
+<li><code>T-107</code>（字段 <code>due_date</code>）：无法解析截止日期「TBD」，未参与逾期/临近判断。需确认。（来源：examples/sample_tasks.json）</li>
+</ul>
+<h2>数据充分性提示</h2>
+<ul>
+<li>有 4 项数据不足或无法可靠解析，已标记为“需确认”，相关结论可能不完整。</li>
+</ul>
+<h2>隐私说明</h2>
+<p>本工具默认只在本地读取你提供的文件；只有显式提供 --github-repo 时才会调用 GitHub 只读 API。当前隐私模式为 standard：报告会保留参与者、负责人、任务/事件标题、描述和来源链接等原始信息，分享前请自行评估是否需要脱敏。</p>
+<h2>免责声明</h2>
+<p>Daily Sync Risk 是本地运行的辅助工具：报告中的风险项表示“基于当前数据值得确认的情况”，不是对结果、进度或任何个人表现的确定性预测。请结合实际情况与相关人确认后再做决定。</p>
+</main>
+</body>
+</html>

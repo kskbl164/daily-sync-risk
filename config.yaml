@@ -1,0 +1,34 @@
+# Daily Sync Risk 默认配置
+# 所有键都可以省略；省略时使用内置默认值。
+# 校验失败的配置会让命令以退出码 2 结束，并给出中文错误信息。
+
+# 报告展示与计算使用的 IANA 时区。未指定时使用 UTC。
+timezone: Asia/Shanghai
+
+# 分析日期（YYYY-MM-DD）。留空/null 时使用系统日期（按上面的时区计算）。
+analysis_date: null
+
+# 截止日期临近警告窗口（天）。0 表示只提示当天到期。
+warning_days: 3
+
+# 日程重叠的判断策略：
+#   both         同一参与者或同一团队单元重叠都报告（默认）
+#   participant  只看同一参与者
+#   team         只看同一团队单元
+overlap_policy: both
+
+# 按规则覆盖严重级别（high / medium / low）。规则名见 README。
+severity_overrides: {}
+
+# 带这些标签的任务会整体跳过分析（大小写不敏感）。
+excluded_labels: []
+
+# 隐私模式：
+#   standard  报告保留原始姓名、邮箱、标题、描述、链接
+#   redacted  报告中的姓名、邮箱、标题、描述、链接替换为占位符
+privacy: standard
+
+# 视为“阻塞标签”的标签名（大小写不敏感）。
+blocked_labels:
+  - blocked
+  - "阻塞"

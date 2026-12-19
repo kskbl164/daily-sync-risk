@@ -1,0 +1,88 @@
+{
+  "tasks": [
+    {
+      "id": "T-101",
+      "title": "上线检查清单",
+      "assignee": "alice@example.com",
+      "status": "in_progress",
+      "due_date": "2026-12-18",
+      "blocked": true,
+      "dependencies": ["T-102"],
+      "labels": ["release"],
+      "updated_at": "2026-12-18T16:20:00+08:00",
+      "source_url": "https://example.com/tasks/T-101"
+    },
+    {
+      "id": "T-102",
+      "title": "数据库迁移脚本",
+      "assignee": "bob@example.com",
+      "status": "open",
+      "due_date": "2026-12-20",
+      "blocked": false,
+      "dependencies": [],
+      "labels": ["db"],
+      "updated_at": "2026-12-19T09:10:00+08:00",
+      "source_url": "https://example.com/tasks/T-102"
+    },
+    {
+      "id": "T-103",
+      "title": "补充监控面板",
+      "assignee": null,
+      "status": "todo",
+      "due_date": "2026-12-21",
+      "blocked": false,
+      "dependencies": ["T-999"],
+      "labels": ["observability"],
+      "updated_at": "2026-12-19T10:00:00+08:00",
+      "source_url": null
+    },
+    {
+      "id": "T-104",
+      "title": "等待安全评审",
+      "assignee": "carol@example.com",
+      "status": "blocked",
+      "due_date": null,
+      "blocked": false,
+      "dependencies": [],
+      "labels": ["blocked", "security"],
+      "updated_at": "2026-12-18T11:00:00+08:00",
+      "source_url": "https://example.com/tasks/T-104"
+    },
+    {
+      "id": "T-105",
+      "title": "整理发布公告",
+      "assignee": "dave@example.com",
+      "status": "done",
+      "due_date": "2026-12-18",
+      "blocked": false,
+      "dependencies": [],
+      "labels": ["docs"],
+      "updated_at": "2026-12-18T18:00:00+08:00",
+      "source_url": "https://example.com/tasks/T-105"
+    },
+    {
+      "id": "T-106",
+      "title": "接口联调",
+      "assignee": null,
+      "status": "open",
+      "due_date": null,
+      "blocked": false,
+      "dependencies": [],
+      "labels": ["api"],
+      "updated_at": "2026-12-17T14:30:00+08:00",
+      "source_url": null
+    },
+    {
+      "id": "T-107",
+      "title": "待定截止日期的清理任务",
+      "assignee": "erin@example.com",
+      "status": "open",
+      "due_date": "TBD",
+      "blocked": false,
+      "dependencies": [],
+      "labels": ["cleanup"],
+      "updated_at": "2026-12-16T09:00:00+08:00",
+      "source_url": null
+    }
+  ]
+}
